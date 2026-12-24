@@ -146,6 +146,10 @@ npm run size        # SVG size for each fixture year
 
 The fixture years in `test/fixtures/` and the demo year are synthetic; no real account's data is checked in.
 
+## How it was built
+
+Contribution Invaders started as the animated header of the author's own profile README and was extracted into this action. It is TypeScript, bundled with esbuild and tested with Vitest; the SVG is written as plain markup and animated with CSS keyframes only, so it needs no JavaScript to play. The code was written with the help of an AI coding assistant (Claude Code). The design choices: one invader per real day, a seed per day so each day plays differently, its own sprites and pixel font, and a pre-release until the art is final.
+
 ## Credits
 
 - Inspired by [Platane/snk](https://github.com/Platane/snk), the contribution-graph snake, and by the arcade classic.
