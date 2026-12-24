@@ -15,6 +15,7 @@ npm run demo      # renders docs/demo-light.svg and docs/demo-dark.svg from a ma
 
 ## Before you open a PR
 
-- `npm run build` and commit the regenerated `dist/index.js` — CI fails when `dist/` is stale.
+- `npm run build && npm run demo`, then commit `dist/index.js` and `docs/` if they changed: CI fails
+  when either is stale.
 - Keep the SVG camo-safe: CSS animation only, no `<script>`, no external `href`. `test/camo-safety.test.ts` checks this.
 - New sprites must be original pixel art.
