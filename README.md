@@ -1,5 +1,12 @@
 # Contribution Invaders
 
+**A GitHub Action that turns your contribution graph into a self-playing arcade game for your profile
+README.**
+
+[![test](https://github.com/KrasimirKralev/contribution-invaders/actions/workflows/test.yml/badge.svg)](https://github.com/KrasimirKralev/contribution-invaders/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/KrasimirKralev/contribution-invaders?include_prereleases)](https://github.com/KrasimirKralev/contribution-invaders/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 <a href="https://github.com/KrasimirKralev/contribution-invaders">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KrasimirKralev/contribution-invaders/main/docs/demo-dark.svg">
@@ -7,11 +14,17 @@
   </picture>
 </a>
 
-A GitHub Action that turns your contribution graph into a self-playing arcade game for your profile README.
+## What you get
+
+- **Your year as a game.** Every day you contributed is an invader, coloured by how busy the day was.
+- **It plays itself.** A ship clears the year while the formation marches and speeds up, bombs fall,
+  a mystery saucer flies over, and the round ends with your stats.
+- **A new game every day.** The workflow redraws it; misses, bombs and stars change with the date.
+- **Light and dark**, following the visitor's theme.
+- **Plain SVG.** CSS animation only: no scripts and nothing loaded from elsewhere, so GitHub's image
+  proxy shows it.
 
 > **Pre-release:** inputs and art may change before v1. Pin a version (`@v0.1.0`), not a branch.
-
-Every day you contributed becomes an invader, coloured by how busy the day was. A ship clears the whole year: the formation marches and speeds up as it thins out, invaders drop bombs back, a mystery saucer flies over, and the round ends with your stats. It is one SVG with CSS animation only, regenerated every day, in a light and a dark version.
 
 ## Quick start
 
@@ -71,12 +84,12 @@ Every day you contributed becomes an invader, coloured by how busy the day was. 
 | `github_user_name` | the repository owner | Whose contribution graph to draw. |
 | `github_token` | `${{ github.token }}` | Token for the GraphQL contributions query. The default sees public contributions. |
 | `outputs` | `dist/invaders.svg`<br>`dist/invaders-dark.svg?palette=dark` | Files to write, one per line, relative to the workspace. Add `?palette=dark` for the dark theme; the default is light. |
-| `title` | `@<login>` | Header text, drawn in the pixel font. Letters, digits and common punctuation; anything else shows as `?`. |
+| `title` | `@<login>` | Header text, drawn in the pixel font. Up to 40 characters; one the pixel font lacks shows as `?`. |
 | `seed` | `daily` | `daily` plays a different game every day, `fixed` the same one every day, or a whole number picks one. |
 
 The action sets one output, `files`: the paths it wrote, one per line.
 
-## Live
+## See it live
 
 This repository runs the action on its owner's graph every day ([`self-run.yml`](.github/workflows/self-run.yml)):
 
@@ -87,19 +100,40 @@ This repository runs the action on its owner's graph every day ([`self-run.yml`]
   </picture>
 </a>
 
+## How it works
+
+The action asks GitHub's GraphQL API for the last year of the contribution calendar, plans the game
+(one invader per active day), and writes each SVG you listed under `outputs`. The
+second step of the workflow pushes them to an `output` branch, and your README shows them from there.
+
+## Requirements and limits
+
+- A GitHub profile repository (or any repository) with Actions turned on, and `contents: write` for
+  the push step.
+- A busy year makes a big file: about 580 KB when almost every day has activity. A lighter mode is
+  planned for v1.1.
+- Links inside a README image do not work.
+- The ship is a single sprite for now; more art comes with v1.0 ([roadmap](https://github.com/KrasimirKralev/contribution-invaders/issues/1)).
+
 ## FAQ
 
-**My private contributions are missing.** The default workflow token only sees public contributions. Turn on *Include private contributions on my profile* in your profile settings, create a personal access token with the `read:user` scope, save it as a repository secret (for example `CONTRIB_TOKEN`) and pass it as `github_token: ${{ secrets.CONTRIB_TOKEN }}`.
+**My private contributions are missing.** First turn on *Include private contributions on my profile*
+in your profile settings. If they are still missing, create a personal access token with the
+`read:user` scope, save it as a repository secret (for example `CONTRIB_TOKEN`) and pass it as
+`github_token: ${{ secrets.CONTRIB_TOKEN }}`.
 
-**I ran the workflow but my README still shows the old picture.** GitHub caches README images for a few minutes. Wait, then reload.
+**I ran the workflow but my README still shows the old picture.** GitHub caches README images. Wait a
+few minutes, then reload.
 
-**Is the SVG safe to embed?** Yes. It has no scripts and loads nothing from anywhere; everything moves with CSS keyframes. That is also why GitHub's image proxy shows it.
+**The picture stopped updating.** In a public repository GitHub disables scheduled workflows after 60
+days without repository activity. Open the **Actions** tab and enable the workflow again.
 
-**Why is the file so big for a busy year?** Every invader has its own animation, so a year with an active day almost every day comes to about 580 KB. A lighter mode is planned for v1.1.
-
-**Which version should I use?** `@v0.1.0` for now. There is no `v1` tag until the inputs and the art are final.
+**Which version should I use?** `@v0.1.0` for now. There is no `v1` tag until the inputs and the art
+are final.
 
 ## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). With Node 24:
 
 ```sh
 npm ci
@@ -125,4 +159,4 @@ Contribution Invaders started as the animated header of the author's own profile
 
 [MIT](LICENSE) © 2026 Krasimir Kralev
 
-More from [@KrasimirKralev](https://github.com/KrasimirKralev): [Harvest Hollow](https://github.com/KrasimirKralev/harvest-hollow), a cozy co-op farming game you play in the browser.
+More from [@KrasimirKralev](https://github.com/KrasimirKralev): [Harvest Hollow](https://github.com/KrasimirKralev/harvest-hollow), a co-op farming game you play in the browser.
